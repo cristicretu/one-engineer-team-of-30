@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Runs the tram CLI with Lua 5.4.
+set -euo pipefail
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if command -v lua5.4 >/dev/null 2>&1; then
+  LUA=lua5.4
+elif command -v lua54 >/dev/null 2>&1; then
+  LUA=lua54
+elif command -v lua >/dev/null 2>&1 && lua -v 2>&1 | grep -q "Lua 5\.4"; then
+  LUA=lua
+elif [ -x /opt/homebrew/opt/lua@5.4/bin/lua5.4 ]; then
+  LUA=/opt/homebrew/opt/lua@5.4/bin/lua5.4
+else
+  echo "tram: Lua 5.4 not found. Install it, or run ./workshop.sh (workshop.cmd on Windows) for a shell that has it." >&2
+  exit 127
+fi
+exec "$LUA" "$DIR/src/cli.lua" "$@"

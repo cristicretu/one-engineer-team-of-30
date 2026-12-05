@@ -1,0 +1,11 @@
+--- a/src/fares.lua
++++ b/src/fares.lua
+@@ -148,7 +148,7 @@
+   opts = opts or {}
+   local rider, party = opts.rider or "adult", opts.party or 1
+   local pct = M.rider_discount(rules, rider, party)
+-  local cap = rules.cap
++  local cap = rules.cap and M.discounted(rules.cap, pct)
+ 
+   local items = {}
+   for i, ride in ipairs(rides) do

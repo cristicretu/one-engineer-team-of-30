@@ -1,0 +1,24 @@
+--- a/src/fares.lua
++++ b/src/fares.lua
+@@ -9,9 +9,9 @@
+ local M = {}
+ 
+ local function parse_money(s, where)
+-  local value = tonumber(s)
+-  if not value or value < 0 then error(where .. ": bad amount " .. tostring(s), 0) end
+-  return math.floor(value * 100)
++  local whole, frac = tostring(s):match("^(%d+)[.,]?(%d?%d?)$")
++  if not whole then error(where .. ": bad amount " .. tostring(s), 0) end
++  return tonumber(whole) * 100 + tonumber((frac .. "00"):sub(1, 2))
+ end
+ 
+ local function parse_count(s, where, max)
+@@ -44,7 +44,7 @@
+     rules.transfer = parse_count(args[1], where)
+   end,
+   cap = function(rules, args, where)
+-    rules.cap = math.tointeger(tonumber(args[1]) * 100) or error(where .. ": bad cap " .. args[1], 0)
++    rules.cap = parse_money(args[1], where)
+   end,
+ }
+ 

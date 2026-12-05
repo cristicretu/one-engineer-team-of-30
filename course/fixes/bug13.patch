@@ -1,0 +1,11 @@
+--- a/src/timetable.lua
++++ b/src/timetable.lua
+@@ -167,7 +167,7 @@
+ -- Calls at a station with from <= time < to, in minutes after midnight of `date`.
+ function M.calls_between(tt, station_id, date, from, to)
+   local out = {}
+-  local service_days = { [0] = date, [1] = dates.add_days(date, 1) }
++  local service_days = { [0] = date, [1] = dates.add_days(date, -1) }
+   for _, c in ipairs(tt.calls[station_id] or {}) do
+     for back = 0, 1 do
+       local t = c.time - back * 1440

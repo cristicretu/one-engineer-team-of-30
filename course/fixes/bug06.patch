@@ -1,0 +1,12 @@
+--- a/src/fares.lua
++++ b/src/fares.lua
+@@ -23,7 +23,8 @@
+ end
+ 
+ local function glob_to_pattern(glob)
+-  return "^" .. glob:gsub("%*", ".*") .. "$"
++  local escaped = glob:gsub("[%^%$%(%)%%%.%[%]%+%-%?]", "%%%0")
++  return "^" .. escaped:gsub("%*", ".*") .. "$"
+ end
+ 
+ local DIRECTIVES = {

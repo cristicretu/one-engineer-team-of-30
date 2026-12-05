@@ -1,0 +1,11 @@
+--- a/src/fares.lua
++++ b/src/fares.lua
+@@ -83,7 +83,7 @@
+ 
+ function M.discounted(amount, pct)
+   if pct == 0 then return amount end
+-  return amount * (100 - pct) // 1000 * 10
++  return (amount * (100 - pct) + 500) // 1000 * 10
+ end
+ 
+ function M.format_money(bani)

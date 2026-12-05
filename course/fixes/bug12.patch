@@ -1,0 +1,12 @@
+--- a/src/fares.lua
++++ b/src/fares.lua
+@@ -107,7 +107,8 @@
+ end
+ 
+ local function chronological(a, b)
+-  return a.at <= b.at
++  if a.at ~= b.at then return a.at < b.at end
++  return a.index < b.index
+ end
+ 
+ local function mark_transfers(rules, timeline)

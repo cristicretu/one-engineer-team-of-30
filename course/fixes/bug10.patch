@@ -1,0 +1,11 @@
+--- a/src/csv.lua
++++ b/src/csv.lua
+@@ -6,7 +6,7 @@
+ function M.parse_line(line)
+   local fields, i, n = {}, 1, #line
+   while true do
+-    if line:sub(i, 1) == '"' then
++    if line:sub(i, i) == '"' then
+       local buf, j = {}, i + 1
+       while true do
+         local c = line:sub(j, j)

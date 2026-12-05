@@ -1,0 +1,22 @@
+{
+ "1": "station lookup ignores case AND Romanian diacritics. \"piata unirii\", \"PIAȚA UNIRII\" and \"Piaţa Unirii\" must all find Piața Unirii; the old cedilla letters ş ţ count the same as ș ț (and as s t), in upper and lower case. Station names are still displayed exactly as in the data. Before saying it is fixed, run ./tram board with each of those spellings.",
+ "2": "the last day of every month is a valid date (31 March, 30 April, 29 February 2028). Check the date parser's upper bound, then run ./tram board with a month-end date.",
+ "3": "the board shows at most 10 departures, never 11. Count the rows in ./tram board output before saying it is fixed.",
+ "4": "waits count down to the departure: a bus leaving in 4 minutes shows \"4 min\", never \"-4 min\". Look at how the wait is computed on the board.",
+ "5": "a journey's arrival time is the arrival of its LAST leg, not the first. Test with a trip that needs a change.",
+ "6": "fare rules in data/fares.rules use * as the only wildcard; every other character (- . + and the rest) matches itself. Fix how the glob is turned into a Lua pattern, not the rules file, and test lines with - . and + in them.",
+ "7": "discounts round to the nearest 10 bani, halves up (docs/fares.md). Check a few discounted fares by hand against the docs.",
+ "8": "column widths count characters, not bytes: ă ș ț are 2 bytes in UTF-8. Look at the padding helper, then check ./tram board lines up with diacritics in names.",
+ "9": "a line's stops can skip a sequence number (a closed stop), and the stops after the gap still belong to the line (docs/timetable.md). Lua's ipairs stops at the first gap.",
+ "10": "quoted fields work in every column of a CSV line, not just the first. Look closely at how the parser checks for a quote character.",
+ "11": "a transfer made at exactly 45 minutes is still free; the window includes 45 (docs/fares.md).",
+ "12": "table.sort needs a strict comparator: never <=, which crashes on ties. Break ties by the ride's original order.",
+ "13": "night trips (times past 24:00) belong to the PREVIOUS service day, so check the calendar of the day before (docs/timetable.md).",
+ "14": "each station has its own transfer time in data/stations.csv (hubs need 5 minutes); compare the CSV column name with what the loader reads.",
+ "15": "the daily cap gets the rider's discount too, with the same rounding as the fares (docs/fares.md).",
+ "16": "money is parsed exactly, never through floats (4.35 must stay 435 bani), and the decimal separator may be . or , (docs/fares.md). The cap directive must use the same parser. Reject anything else.",
+ "17": "the journey planner's heap is 1-based: the children of i are 2i and 2i+1. Look for slower-than-possible routes.",
+ "18": "names must be trimmed of Unicode spaces too: U+00A0, U+2007 and U+202F at both ends, while spaces inside a name stay (docs/timetable.md).",
+ "19": "a holiday exception in calendar_dates.csv wins over everything: check it FIRST in timetable.active, before the date range and the weekday mask (type 1 adds the service, type 2 removes it). ./tram lines does not go through timetable.active at all (service_span in src/cli.lua has its own weekday check), so make it use timetable.active too. Test the board and ./tram lines on 2026-12-01.",
+ "20": "the daily cap is per calendar day the ride actually happens on, taken from its absolute time in minutes (item.at), not from the written date and never from the day of the month. A ride written 2026-03-13 24:40 happens on 14 March and counts toward 14 March's cap; 10 March and 10 April are different days."
+}

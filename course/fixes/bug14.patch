@@ -1,0 +1,11 @@
+--- a/src/timetable.lua
++++ b/src/timetable.lua
+@@ -40,7 +40,7 @@
+       id = text.trim(row.id),
+       name = text.trim(row.name),
+       zone = text.trim(row.zone),
+-      min_transfer = tonumber(row.min_transfer),
++      min_transfer = tonumber(row.transfer),
+     }
+     tt.stations[st.id] = st
+     tt.station_list[#tt.station_list + 1] = st

@@ -1,0 +1,2 @@
+wasmoon 1.16.0 (MIT), Lua 5.4 compiled to WebAssembly. Copied from npm so nothing needs installing.
+Patched: globalThis.__luaWasmModule (a WebAssembly.Module) is used instead of fetching glue.wasm, for Cloudflare Workers.

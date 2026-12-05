@@ -1,0 +1,36 @@
+--- a/src/text.lua
++++ b/src/text.lua
+@@ -6,6 +6,19 @@
+   return (s:gsub("^%s+", ""):gsub("%s+$", ""))
+ end
+ 
++local FOLD = {
++  ["ă"] = "a", ["Ă"] = "a", ["â"] = "a", ["Â"] = "a", ["î"] = "i", ["Î"] = "i",
++  ["ș"] = "s", ["Ș"] = "s", ["ş"] = "s", ["Ş"] = "s",
++  ["ț"] = "t", ["Ț"] = "t", ["ţ"] = "t", ["Ţ"] = "t",
++}
++
++-- Key used to compare names typed by people with names in the data.
++function M.fold(s)
++  s = M.trim(s):gsub("%s+", " ")
++  s = s:gsub("[\192-\255][\128-\191]*", function(ch) return FOLD[ch] end)
++  return s:lower()
++end
++
+ function M.pad(s, width, align)
+   local gap = width - #s
+   if gap <= 0 then return s end
+--- a/src/timetable.lua
++++ b/src/timetable.lua
+@@ -146,9 +146,9 @@
+ 
+ function M.find_station(tt, query)
+   if tt.stations[query] then return tt.stations[query] end
+-  local key = text.trim(query)
++  local key = text.fold(query)
+   for _, st in ipairs(tt.station_list) do
+-    if st.name == key then return st end
++    if text.fold(st.name) == key then return st end
+   end
+   return nil
+ end

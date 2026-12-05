@@ -1,0 +1,11 @@
+--- a/src/board.lua
++++ b/src/board.lua
+@@ -28,7 +28,7 @@
+         line = c.trip.pattern.line,
+         headsign = timetable.headsign(tt, c.trip),
+         trip = c.trip.id,
+-        wait = now - c.time,
++        wait = c.time - now,
+       }
+     end
+   end

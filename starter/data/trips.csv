@@ -1,0 +1,11 @@
+# Exported nightly from the CTP planning system. Do not edit by hand.
+trip,pattern,service,start
+N24-2330,N-24A,NI,23:30
+N24-2410,N-24A,NI,24:10
+N24-2450,N-24A,NI,24:50
+N24-2530,N-24A,NI,25:30
+N24-2345,N-24B,NI,23:45
+N24-2425,N-24B,NI,24:25
+N24-2505,N-24B,NI,25:05
+N24-2545,N-24B,NI,25:45
+101A-LAST,101A,WK,23:40

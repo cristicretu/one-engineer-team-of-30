@@ -1,0 +1,90 @@
+name: student smoke test
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Your workshop server URL
+        required: true
+      code:
+        description: Your workshop code
+        required: true
+jobs:
+  student:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      URL: ${{ inputs.url }}
+      CODE: ${{ inputs.code }}
+    steps:
+      - name: Install and play like a student (PowerShell)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          Set-Location $env:RUNNER_TEMP
+          irm "$env:URL/install.ps1" | iex
+          "CI Windows`n$env:CODE`n/bugs`n!./tram board PUN 08:00 --date 2026-12-07 | head -3`n!rm -rf ~`nfix bug 3`nfix bug 1`n/hint 1`n/score`n/reset`n/quit`n" | .\tram-agent.exe | Out-File -Encoding utf8 out.txt
+          Get-Content out.txt
+          Start-MpScan -ScanType CustomScan -ScanPath (Resolve-Path .\tram-agent.exe)
+          $threats = Get-MpThreatDetection
+          if ($threats) { $threats | Format-List; throw 'Defender flagged tram-agent.exe' }
+          Write-Host 'Defender: no threats'
+      - name: Install and play like a student (Linux and WSL)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL "$URL/install" | sh
+          cd tram
+          printf 'CI Linux\n%s\n/bugs\n!./tram board PUN 08:00 --date 2026-12-07 | head -3\n!rm -rf ~\nfix bug 3\nfix bug 1\n/hint 1\n/score\n/reset\n/quit\n' "$CODE" | env -i HOME="$PWD" PATH=/usr/bin:/bin ./tram-agent | tee out.txt
+      - name: Check the output
+        shell: bash
+        run: |
+          f="$RUNNER_TEMP/tram/out.txt"
+          grep -q "Joined as" "$f"
+          grep -q "Station search does not find" "$f"
+          grep -q "Piața Unirii" "$f"
+          grep -q "rm: not available" "$f"
+          grep -qE "Bug 3 isn.t open yet" "$f"
+          grep -qE "hidden tests: bug 1 is fixed|bug 1: the agent says it.s done" "$f"
+          grep -q "back to the start" "$f"
+          grep -q "Hint for bug 1" "$f"
+          ! grep -q "core behaviour is broken" "$f"
+  planb:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      OPENROUTER_API_KEY: not-a-real-key
+      WORKSHOP_SERVER: https://unreachable.invalid
+    steps:
+      - name: GitHub-only install, own-key mode (PowerShell)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          Set-Location $env:RUNNER_TEMP
+          irm https://raw.githubusercontent.com/cristicretu/tram-workshop/main/install.ps1 | iex
+          "/bugs`n!./tram board PUN 08:00 --date 2026-12-07 | head -3`n/score`n/quit`n" | .\tram-agent.exe | Out-File -Encoding utf8 out.txt
+          Get-Content out.txt
+      - name: GitHub-only install, own-key mode (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL https://raw.githubusercontent.com/cristicretu/tram-workshop/main/install.sh | sh
+          cd tram
+          printf '/bugs\n!./tram board PUN 08:00 --date 2026-12-07 | head -3\n/score\n/quit\n' | ./tram-agent | tee out.txt
+      - name: Check the output
+        shell: bash
+        run: |
+          f="$RUNNER_TEMP/tram/out.txt"
+          grep -q "your own key" "$f"
+          grep -q "Station search does not find" "$f"
+          grep -q "Piața Unirii" "$f"
+          grep -q "0 points" "$f"

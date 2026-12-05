@@ -1,0 +1,11 @@
+--- a/src/fares.lua
++++ b/src/fares.lua
+@@ -125,7 +125,7 @@
+ local function apply_cap(items, cap)
+   local spent = {}
+   for _, item in ipairs(items) do
+-    local day = item.ride.date.d
++    local day = item.at // 1440
+     local left = cap - (spent[day] or 0)
+     if item.charge > left then
+       item.charge = math.max(left, 0)

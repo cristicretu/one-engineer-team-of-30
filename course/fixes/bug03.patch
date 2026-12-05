@@ -1,0 +1,11 @@
+--- a/src/board.lua
++++ b/src/board.lua
+@@ -35,7 +35,7 @@
+   table.sort(all, by_departure)
+   local shown = {}
+   for _, d in ipairs(all) do
+-    if #shown > limit then break end
++    if #shown >= limit then break end
+     shown[#shown + 1] = d
+   end
+   return shown

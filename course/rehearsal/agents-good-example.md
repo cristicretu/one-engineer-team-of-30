@@ -1,0 +1,3 @@
+- Before editing, find the section of docs/ that covers the behaviour and quote the exact rule in your reasoning. The docs win over the code.
+- A bug report shows one example. Fix the whole class: every input, code path and command the rule covers, not just the reported one. Search for other places that compute the same thing.
+- Before calling done, run the reported command and at least three variants the rule implies (edge values, other dates, other inputs), and say what you did not check.

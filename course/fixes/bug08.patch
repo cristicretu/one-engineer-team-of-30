@@ -1,0 +1,11 @@
+--- a/src/text.lua
++++ b/src/text.lua
+@@ -7,7 +7,7 @@
+ end
+ 
+ function M.pad(s, width, align)
+-  local gap = width - #s
++  local gap = width - utf8.len(s)
+   if gap <= 0 then return s end
+   if align == "right" then
+     return string.rep(" ", gap) .. s

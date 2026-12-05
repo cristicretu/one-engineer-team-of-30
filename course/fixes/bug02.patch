@@ -1,0 +1,11 @@
+--- a/src/dates.lua
++++ b/src/dates.lua
+@@ -15,7 +15,7 @@
+ end
+ 
+ function M.new(y, m, d)
+-  if m < 1 or m > 12 or d < 1 or d >= M.days_in_month(y, m) then
++  if m < 1 or m > 12 or d < 1 or d > M.days_in_month(y, m) then
+     return nil
+   end
+   return { y = y, m = m, d = d }

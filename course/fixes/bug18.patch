@@ -1,0 +1,27 @@
+--- a/src/text.lua
++++ b/src/text.lua
+@@ -2,8 +2,23 @@
+ 
+ local M = {}
+ 
++local UNICODE_SPACES = { "\194\160", "\226\128\135", "\226\128\175" }
++
++local function strip_unicode_space(s)
++  for _, sp in ipairs(UNICODE_SPACES) do
++    if s:sub(1, #sp) == sp then s = s:sub(#sp + 1) end
++    if s:sub(-#sp) == sp then s = s:sub(1, -#sp - 1) end
++  end
++  return s
++end
++
+ function M.trim(s)
+-  return (s:gsub("^%s+", ""):gsub("%s+$", ""))
++  local prev
++  repeat
++    prev = s
++    s = strip_unicode_space((s:gsub("^%s+", ""):gsub("%s+$", "")))
++  until s == prev
++  return s
+ end
+ 
+ function M.pad(s, width, align)

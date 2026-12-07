@@ -1,0 +1,11 @@
+--- a/src/journey.lua
++++ b/src/journey.lua
+@@ -37,7 +37,7 @@
+     items[1] = last
+     local i = 1
+     while true do
+-      local l, r = 2 * i + 1, 2 * i + 2
++      local l, r = 2 * i, 2 * i + 1
+       local m = i
+       if l <= n and self.less(items[l], items[m]) then m = l end
+       if r <= n and self.less(items[r], items[m]) then m = r end

@@ -1,0 +1,25 @@
+name = "tram-workshop"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
+# routes = [{ pattern = "workshop.example.com", custom_domain = true }]
+
+[[durable_objects.bindings]]
+name = "WORKSHOP"
+class_name = "Workshop"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Workshop"]
+
+[[r2_buckets]]
+binding = "DL"
+bucket_name = "tram-workshop-dl"
+
+[vars]
+MODEL = "google/gemini-3.5-flash-lite"
+FALLBACK_MODEL = "google/gemma-4-31b-it"
+BUDGET = "8000000"
+WORKSHOP_CODE = "change-me"
+WORKSHOP_START = ""
+WORKSHOP_END = ""

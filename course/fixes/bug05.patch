@@ -1,0 +1,11 @@
+--- a/src/journey.lua
++++ b/src/journey.lua
+@@ -85,7 +85,7 @@
+   return {
+     legs = legs,
+     depart = legs[1].dep,
+-    arrive = legs[1].arr,
++    arrive = legs[#legs].arr,
+     transfers = #legs - 1,
+   }
+ end

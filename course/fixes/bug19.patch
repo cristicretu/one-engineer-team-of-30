@@ -1,0 +1,28 @@
+--- a/src/timetable.lua
++++ b/src/timetable.lua
+@@ -156,10 +156,11 @@
+ function M.active(tt, service_id, date)
+   local svc = tt.services[service_id]
+   if not svc then return false end
++  local exception = svc.exceptions[dates.format(date)]
++  if exception then return exception == 1 end
+   if dates.compare(date, svc.start) < 0 or dates.compare(date, svc.finish) > 0 then
+     return false
+   end
+-  if svc.exceptions[dates.format(date)] == 2 then return false end
+   local wd = dates.weekday(date)
+   return svc.days:sub(wd, wd) == "1"
+ end
+--- a/src/cli.lua
++++ b/src/cli.lua
+@@ -76,9 +76,8 @@
+ -- Trips of a pattern running on service day `date`: count, first and last start.
+ local function service_span(tt, pattern, date)
+   local count, first, last = 0, nil, nil
+-  local wd = dates.weekday(date)
+   for _, trip in ipairs(tt.trips) do
+-    if trip.pattern == pattern and tt.services[trip.service].days:sub(wd, wd) == "1" then
++    if trip.pattern == pattern and timetable.active(tt, trip.service, date) then
+       count = count + 1
+       if not first or trip.start < first then first = trip.start end
+       if not last or trip.start > last then last = trip.start end

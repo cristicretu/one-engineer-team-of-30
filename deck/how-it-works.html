@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>How the workshop works</title>
+<style>
+:root{--bg:#0f1316;--card:#171c20;--line:#2a3238;--ink:#f1f3f5;--mute:#8b96a0;--y:#ffd84a;--g:#6fdc8c;--b:#7ab8ff;--r:#ff7a6b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 system-ui,-apple-system,sans-serif;padding:48px 56px 80px}
+h1{font-size:40px;margin:0 0 6px;letter-spacing:-.02em}h2{font-size:26px;margin:64px 0 6px}.sub{color:var(--mute);margin:0 0 26px}
+code{font:15px ui-monospace,monospace;background:#0b0e10;border:1px solid var(--line);padding:2px 6px;border-radius:5px;color:var(--y)}
+.lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.head{padding:16px 18px;font-weight:700;font-size:19px;border-bottom:1px solid var(--line);background:var(--card)}
+.head small{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:2px}
+.lane{border-right:1px solid var(--line)}.lane:last-child{border-right:0}
+.row{display:contents}
+.cell{min-height:74px;padding:10px 14px;border-right:1px solid var(--line);border-top:1px solid #1c2227;display:flex;align-items:center}
+.cell:nth-child(4n){border-right:0}
+.step{display:flex;gap:10px;align-items:flex-start;background:var(--card);border-radius:10px;padding:10px 12px;width:100%;border-left:4px solid var(--c)}
+.step b{display:inline-flex;min-width:24px;height:24px;border-radius:12px;background:var(--c);color:#111;font-size:13px;align-items:center;justify-content:center;flex:none}
+.you{--c:var(--y)}.srv{--c:var(--b)}.llm{--c:#c79bff}.brd{--c:var(--g)}
+.loopnote{grid-column:1/-1;padding:8px 14px;color:var(--mute);font-size:14px;border-top:1px dashed var(--line);text-align:center}
+.levers{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.lever{background:var(--card);border-radius:12px;padding:16px;border-top:4px solid var(--y)}
+.lever h3{margin:0 0 6px;font-size:18px}.lever p{margin:0;color:var(--mute);font-size:15px}
+.never{margin-top:14px;background:#2a1717;border-left:4px solid var(--r);padding:12px 16px;border-radius:8px}
+.hour{display:grid;grid-template-columns:repeat(60,1fr);gap:2px;margin-top:8px}
+.blk{grid-row:1;border-radius:6px;padding:8px 8px;font-size:13px;min-height:112px;overflow:hidden}
+.blk small{display:block;color:inherit;opacity:.7;font-size:12px;margin-bottom:4px}
+.talk{background:#20262b;color:var(--ink)}.hands{background:var(--y);color:#111}.res{background:#26323a;color:var(--ink)}
+.legend{display:flex;gap:18px;color:var(--mute);font-size:14px;margin-top:10px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.score{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pts{background:var(--card);border-radius:12px;padding:14px 16px}.pts b{font-size:34px;color:var(--y)}.pts span{display:block;color:var(--mute);font-size:14px}
+</style></head><body>
+
+<h1>How the workshop works</h1>
+<p class="sub">Install is one line, with no Node, Lua, git or Docker. Like Claude Code, the agent's commands run on the student's laptop, in a Lua sandbox built into the binary: no shell, no real disk. The student never writes code.</p>
+
+<h2>What happens when a student types <code>fix bug 7, check docs/fares.md</code></h2>
+<p class="sub">Steps 3 to 8 repeat until the model says it's done (usually 5–15 times, about a minute).</p>
+<div class="lanes">
+  <div class="head">Student laptop<small>tram-agent + the repo folder</small></div>
+  <div class="head">Workshop server<small>key, the real copy of the code, scoring</small></div>
+  <div class="head">Gemini 3.5 Flash-Lite<small>the model</small></div>
+  <div class="head">Projector<small>/board</small></div>
+
+  <div class="cell"><div class="step you"><b>1</b><span>Types <code>fix bug 7, check docs/fares.md</code> into <code>tram-agent</code></span></div></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+  <div class="cell"></div><div class="cell"><div class="step srv"><b>2</b><span>Builds the prompt: our instructions + their <code>AGENTS.md</code> + their message + the bug 7 report</span></div></div><div class="cell"></div><div class="cell"></div>
+  <div class="cell"></div><div class="cell"></div><div class="cell"><div class="step llm"><b>3</b><span>"Read <code>src/fares.lua</code>"</span></div></div><div class="cell"></div>
+  <div class="cell"></div><div class="cell"><div class="step srv"><b>4</b><span>Reads its own copy of the student's repo, sends it back</span></div></div><div class="cell"></div><div class="cell"></div>
+  <div class="cell"></div><div class="cell"></div><div class="cell"><div class="step llm"><b>5</b><span>"Change line 42 to …"</span></div></div><div class="cell"></div>
+  <div class="cell"><div class="step you"><b>7</b><span>File updates on disk, visible in their editor. Terminal shows <code>● edit_file src/fares.lua</code></span></div></div><div class="cell"><div class="step srv"><b>6</b><span>Edits its copy, syncs the file to the laptop</span></div></div><div class="cell"></div><div class="cell"></div>
+  <div class="cell"><div class="step you"><b>9</b><span><code>tram-agent</code> runs <code>./tram fare …</code> on the laptop in its built-in Lua sandbox, sends the output back</span></div></div><div class="cell"></div><div class="cell"><div class="step llm"><b>8</b><span>"Run <code>./tram fare …</code> to check"</span></div></div><div class="cell"></div>
+  <div class="loopnote">↑ back to step 3 until the model replies to the student</div>
+  <div class="cell"></div><div class="cell"></div><div class="cell"><div class="step llm"><b>10</b><span>"Fixed: the root cause was …"</span></div></div><div class="cell"></div>
+  <div class="cell"><div class="step you"><b>12</b><span>Reads the reply, then <code>48k tokens · 312k left</code> and <code>✓ hidden tests: bug 7 is fixed +2</code></span></div></div><div class="cell"><div class="step srv"><b>11</b><span>Runs the hidden tests in a Lua sandbox. Bug 7 passes: <b style="background:none;color:var(--g)">+2 points</b>. Counts the tokens.</span></div></div><div class="cell"></div><div class="cell"><div class="step brd"><b>13</b><span>"ana fixed bug 7 +2" · her name on bug 7 if she was first</span></div></div>
+</div>
+<div class="never">Students can't cheat: the server keeps the real copy of their code, so fixing a bug by hand or pasting a fix from another AI changes nothing on the server and scores nothing.</div>
+
+<h2>What the student controls</h2>
+<p class="sub">This is the whole game. Same model, same 4M-token budget for everyone.</p>
+<div class="levers">
+  <div class="lever"><h3><code>AGENTS.md</code></h3><p>Rules every agent reads, on every bug.</p></div>
+  <div class="lever"><h3>What you type</h3><p>Point the agent at the right part of <code>docs/</code>. One sentence can save 100k tokens.</p></div>
+  <div class="lever"><h3>Which bugs</h3><p>Hard bugs are worth more. <code>/loop 6,9,14</code> aims the loop.</p></div>
+  <div class="lever"><h3>Reviewer or not</h3><p><code>REVIEWER.md</code> catches bad fixes but doubles the cost.</p></div>
+</div>
+
+<h2>Points</h2>
+<div class="score">
+  <div class="pts"><b>1</b><span>bugs 1–5 · easy</span></div>
+  <div class="pts"><b>2</b><span>bugs 6–12 · medium</span></div>
+  <div class="pts"><b>3</b><span>bugs 13–17 · hard</span></div>
+  <div class="pts"><b>5</b><span>bugs 18–20 · bounty</span></div>
+</div>
+<p class="sub" style="margin-top:14px">Rehearsal, same budget: <code>/loop</code> on everything got 13 points. Reading the reports first, aiming, and one pointed sentence per hard bug got 30.</p>
+
+<h2>The hour</h2>
+<p class="sub">Yellow = students have their hands on the keyboard. Agents keep running in the background through the talk blocks.</p>
+<div class="hour">
+  <div class="blk hands" style="grid-column:1/4"><small>0–3</small>Clone, join</div>
+  <div class="blk talk" style="grid-column:4/5"><small>3</small></div>
+  <div class="blk hands" style="grid-column:5/9"><small>4–8</small>Bet on bug 1, no rules</div>
+  <div class="blk talk" style="grid-column:9/12"><small>8–11</small>One agent</div>
+  <div class="blk hands" style="grid-column:12/21"><small>11–20</small>Add the rule, race for bug 1, steer one bug</div>
+  <div class="blk talk" style="grid-column:21/23"><small>20</small></div>
+  <div class="blk hands" style="grid-column:23/28"><small>22–27</small>Two agents, two bugs you pick</div>
+  <div class="blk talk" style="grid-column:28/30"><small>27</small></div>
+  <div class="blk hands" style="grid-column:30/34"><small>29–33</small>Write REVIEWER.md, read hard reports</div>
+  <div class="blk hands" style="grid-column:34/38"><small>33–37</small>Aim the loop, bounty</div>
+  <div class="blk talk" style="grid-column:38/47"><small>37–46</small>Fleets, harnesses, skills · loops running</div>
+  <div class="blk res" style="grid-column:47/54"><small>46–53</small>Report, board, leader's rules, 13 vs 30</div>
+  <div class="blk talk" style="grid-column:54/61"><small>53–60</small>The job moved up, homework</div>
+</div>
+<div class="legend"><span><i style="background:var(--y)"></i>hands on</span><span><i style="background:#20262b"></i>you talk</span><span><i style="background:#26323a"></i>results</span></div>
+
+</body></html>

@@ -1,0 +1,15 @@
+--- a/src/timetable.lua
++++ b/src/timetable.lua
+@@ -29,8 +29,11 @@
+ end
+ 
+ local function compact(stops)
++  local seqs = {}
++  for seq in pairs(stops) do seqs[#seqs + 1] = seq end
++  table.sort(seqs)
+   local list = {}
+-  for _, stop in ipairs(stops) do list[#list + 1] = stop end
++  for i, seq in ipairs(seqs) do list[i] = stops[seq] end
+   return list
+ end
+ 

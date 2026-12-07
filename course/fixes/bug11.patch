@@ -1,0 +1,11 @@
+--- a/src/fares.lua
++++ b/src/fares.lua
+@@ -113,7 +113,7 @@
+ local function mark_transfers(rules, timeline)
+   local paid
+   for _, item in ipairs(timeline) do
+-    if paid and item.ride.line ~= paid.ride.line and item.at - paid.at < rules.transfer then
++    if paid and item.ride.line ~= paid.ride.line and item.at - paid.at <= rules.transfer then
+       item.kind, item.charge = "transfer", 0
+     else
+       item.kind, item.charge = "paid", item.amount

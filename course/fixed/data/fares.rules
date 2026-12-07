@@ -1,0 +1,21 @@
+# CTP Cluj-Napoca tariff, valid from 2025-12-14.
+# Amounts are in RON with up to two decimals; durations are in minutes.
+# The full meaning of every directive is in docs/fares.md.
+
+fare urban          2.70
+fare metropolitan   4.35
+fare night          3.50
+
+# first matching class wins
+class M*            metropolitan
+class N-*           night
+class *             urban
+
+discount adult      0
+discount student    50
+discount pupil      50
+discount senior     100
+
+group 4 10          # parties of 4 or more people
+transfer 45         # free transfer window after a paid ride
+cap 15.00           # daily cap per person
